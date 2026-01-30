@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>رسالة من المستقبل</title>
+
+  <!-- ===== PWA ===== -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff9ad5">
+
+  <!-- ===== ستايل ===== -->
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Tahoma", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #1a1a2e, #16213e, #0f3460);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+      animation: glow 2.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff9ad5; }
+      to   { text-shadow: 0 0 15px #ff9ad5; }
+    }
+
+    .subtitle {
+      font-size: 15px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      margin-top: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 12px;
+      background: #ff9ad5;
+      color: #000;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffc1e6;
+    }
+
+    .message {
+      margin-top: 15px;
+      min-height: 40px;
+      font-size: 15px;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .typing {
+      text-align: right;
+      font-size: 16px;
+      line-height: 2;
+      white-space: pre-wrap;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>weso</h1>
+    <div class="subtitle">رسالة من المستقبل 🤍</div>
+
+    <div id="countdown" class="countdown"></div>
+
+    <div id="lockArea">
+      <input
+        id="password"
+        type="password"
+        placeholder="اكتبي الباسورد بهدوء 🤍"
+      />
+      <button onclick="checkPassword()">حاولي تفتحي…</button>
+      <div id="tryMessage" class="message"></div>
+    </div>
+
+    <div id="letter" class="typing hidden"></div>
+
+    <div class="footer">
+      بعض الرسائل لازم تستنى عشان توصل صح ✨
+    </div>
+  </div>
+
+  <!-- ===== سكربت ===== -->
+  <script>
+    // ===== عدّل هنا =====
+    const OPEN_DATE = new Date("2026-03-21T00:00:00");
+    const PASSWORD = "one day";
+
+    const tryTexts = [
+      "الباسورد صح… بس لسه بدري شوية 🤍",
+      "شكلك فضولية 😌 استني اليوم الصح بس",
+      "الرسالة دي مستنياك مخصوص ✨",
+      "كل محاولة بتقرّبك… بس لسه وقتها ماجاش ⏳",
+      "الصبر هيخلّي اللحظة أحلى بكتير 💭",
+      "وعد… أول ما اليوم ييجي هتفتح على طول 🤍"
+    ];
+
+    const letterText = 
+لو الرسالة دي اتفتحت،
+يبقى عدى وقت مش قليل…
+
+أنا مش عارف اليوم ده جيه إزاي،
+بس متأكد إنك لسه تستاهلي الكلام ده كله.
+
+وجودك كان ثابت،
+في أيام الجيش،
+وفي أوقات الهم،
+ومن غير كلام كتير.
+
+إحنا ماكنّاش دايمًا متفقين،
+بس دايمًا بنوصل.
+
+لو في أي وقت حسيتي إن الدنيا تقيلة،
+افتكري إن في رسالة
+اتكتبت مخصوص عشانك.
+
+كل سنة وانتي بخير يا weso 🤍
+أنا هنا.
+;
+    // ====================
+
+    const countdownEl = document.getElementById("countdown");
+    const lockArea = document.getElementById("lockArea");
+    const letterEl = document.getElementById("letter");
+    const tryMessage = document.getElementById("tryMessage");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = OPEN_DATE - now;
+if (diff <= 0) {
+        countdownEl.textContent = "الوقت جه ✨";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      countdownEl.textContent =
+        ${days} يوم • ${hours} ساعة • ${mins} دقيقة • ${secs} ثانية;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function checkPassword() {
+      const now = new Date();
+      const input = document.getElementById("password").value;
+
+      if (input !== PASSWORD) {
+        tryMessage.textContent = "الباسورد مش صح 💔";
+        return;
+      }
+
+      if (now < OPEN_DATE) {
+        let tries = localStorage.getItem("tries") || 0;
+        tries++;
+        localStorage.setItem("tries", tries);
+
+        const index = Math.min(tries - 1, tryTexts.length - 1);
+        tryMessage.textContent = tryTexts[index];
+      } else {
+        openLetter();
+      }
+    }
+
+    function openLetter() {
+      lockArea.classList.add("hidden");
+      countdownEl.classList.add("hidden");
+      document.querySelector(".footer").classList.add("hidden");
+      letterEl.classList.remove("hidden");
+
+      let i = 0;
+      function type() {
+        if (i < letterText.length) {
+          letterEl.textContent += letterText.charAt(i);
+          i++;
+          setTimeout(type, 45);
+        }
+      }
+      type();
+    }
+
+    // فتح تلقائي لو دخلت بعد المعاد
+    if (new Date() >= OPEN_DATE) {
+      lockArea.classList.add("hidden");
+      openLetter();
+    }
+  </script>
+
+  <!-- ===== تسجيل Service Worker (PWA) ===== -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
+</body>
+</html>
